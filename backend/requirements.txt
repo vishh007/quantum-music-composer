@@ -1,0 +1,26 @@
+# Quantum Music Composer – Python dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Web framework ──────────────────────────────────────────────────────────
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+
+# ── Pydantic (FastAPI models) ──────────────────────────────────────────────
+pydantic==2.8.2
+
+# ── Rate limiting ──────────────────────────────────────────────────────────
+slowapi==0.1.9
+
+# ── Environment variables ──────────────────────────────────────────────────
+python-dotenv==1.0.1
+
+# ── Quantum computing ─────────────────────────────────────────────────────
+qiskit==1.2.4
+qiskit-aer==0.15.0
+
+# ── IBM Quantum Runtime (required for real hardware) ──────────────────────
+qiskit-ibm-runtime==0.29.0
+
+# ── Numerical ─────────────────────────────────────────────────────────────
+numpy==1.26.4

@@ -1,0 +1,33 @@
+{
+  "name": "quantum-music-composer-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tone": "14.7.77",
+    "d3": "7.9.0",
+    "@tonejs/midi": "2.0.28",
+    "framer-motion": "11.3.28",
+    "clsx": "2.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.11",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "@types/d3": "7.4.3",
+    "typescript": "5.5.3",
+    "tailwindcss": "3.4.6",
+    "autoprefixer": "10.4.19",
+    "postcss": "8.4.40",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.5"
+  }
+}

@@ -1,0 +1,116 @@
+/* ── Tailwind base layers ───────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --bg-primary: #030712;
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --font-display: var(--font-orbitron), 'Courier New', monospace;
+  --font-mono: var(--font-mono), 'Courier New', monospace;
+}
+
+/* ── Base reset ─────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg-primary);
+  color: white;
+  font-family: var(--font-mono), monospace;
+  min-height: 100vh;
+}
+
+/* ── Glassmorphism utility class ────────────────────────────────────────── */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ── Custom scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Selection colour ────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: white;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1;   }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes scan-line {
+  0%   { top: -10%; }
+  100% { top: 110%; }
+}
+
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 8s linear infinite; }
+.animate-float      { animation: float 6s ease-in-out infinite; }
+
+/* ── Scanline overlay ─────────────────────────────────────────────────────── */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 1px,
+    rgba(0, 0, 0, 0.03) 1px,
+    rgba(0, 0, 0, 0.03) 2px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Focus visible ring ──────────────────────────────────────────────────── */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+/* ── Neon text utility ───────────────────────────────────────────────────── */
+.neon-text-calm     { text-shadow: 0 0 8px rgba(56, 189, 248, 0.8); }
+.neon-text-dark     { text-shadow: 0 0 8px rgba(167, 139, 250, 0.8); }
+.neon-text-energetic{ text-shadow: 0 0 8px rgba(251, 146, 60, 0.8); }
+.neon-text-chaotic  { text-shadow: 0 0 8px rgba(244, 63, 94, 0.8); }
+
+/* ── Circuit pre override ────────────────────────────────────────────────── */
+pre.circuit-diagram {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-x: auto;
+}

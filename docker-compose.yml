@@ -1,0 +1,59 @@
+version: "3.9"
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Quantum Music Composer – Docker Compose
+#
+# Usage:
+#   cp backend/.env.example backend/.env
+#   (Edit backend/.env and add IBM_QUANTUM_API_KEY if desired)
+#   docker-compose up --build
+#
+# Frontend → http://localhost:3000
+# Backend  → http://localhost:8000
+# API docs → http://localhost:8000/docs
+# ──────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── FastAPI + Qiskit Backend ───────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: qmc-backend
+    ports:
+      - "8000:8000"
+    environment:
+      # IBM Quantum API key — NEVER hardcode here; use .env file
+      - IBM_QUANTUM_API_KEY=${IBM_QUANTUM_API_KEY:-}
+      # Allow frontend origin
+      - ALLOWED_ORIGINS=http://localhost:3000
+    env_file:
+      - ./backend/.env
+    volumes:
+      # Persist composition history
+      - qmc-history:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Next.js Frontend ───────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: qmc-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  qmc-history:
